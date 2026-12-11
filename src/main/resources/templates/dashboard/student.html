@@ -1,83 +1,86 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments/layout :: html_head('Student Portal')}"></head>
+<html lang="en" data-bs-theme="dark" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: html_head('Student portal')}"></head>
 <body>
 <nav th:replace="~{fragments/layout :: navbar}"></nav>
 <div th:replace="~{fragments/layout :: alerts}"></div>
 
-<div class="container-fluid px-4 py-4">
-    <!-- Welcome Banner with Create Ticket CTA -->
-    <div class="card card-custom p-4 p-md-5 mb-4 text-white border-0" 
-         style="background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);">
-        <div class="row align-items-center">
+<main class="container-fluid px-3 px-md-4 py-4">
+    <!-- Greeting Banner -->
+    <div class="card card-custom p-4 mb-4">
+        <div class="row align-items-center g-3">
             <div class="col-lg-8">
-                <span class="badge bg-white text-primary fw-bold text-uppercase mb-2">Student Support Portal</span>
-                <h2 class="fw-bold mb-2">Hello, <span th:text="${currentUser.fullName}">Student</span>!</h2>
-                <p class="text-white-50 mb-4 mb-lg-0 lead fs-6">
-                    Need assistance with fees, attendance, ID cards, certificates, or technical facilities? Raise a ticket and track its progress in real-time.
+                <span class="badge badge-waiting mb-2">Student support portal</span>
+                <h1 class="h2 fw-bold mb-2">Hello, <span th:text="${currentUser.fullName}">Student</span></h1>
+                <p class="text-muted-token mb-0">
+                    Raise requests for fees, attendance, ID cards, certificates, or technical facilities and track updates in real time.
                 </p>
             </div>
             <div class="col-lg-4 text-lg-end">
-                <a th:href="@{/tickets/create}" class="btn btn-light btn-lg text-primary fw-bold shadow-sm">
-                    <i class="fa-solid fa-plus-circle me-2"></i> Submit New Request
+                <a th:href="@{/tickets/create}" class="btn btn-primary-custom btn-lg">
+                    <i class="fa-solid fa-plus-circle me-2" aria-hidden="true"></i> New request
                 </a>
             </div>
         </div>
     </div>
 
-    <!-- Student Stats -->
+    <!-- Summary Cards -->
     <div class="row g-3 mb-4">
         <div class="col-6 col-md-3">
-            <div class="card-kpi">
+            <div class="card-kpi h-100">
                 <div class="d-flex justify-content-between align-items-center mb-2">
-                    <span class="kpi-label">Total Submitted</span>
-                    <div class="kpi-icon-box bg-light text-primary"><i class="fa-solid fa-ticket"></i></div>
+                    <span class="kpi-label">Total submitted</span>
+                    <div class="kpi-icon-box"><i class="fa-solid fa-ticket" aria-hidden="true"></i></div>
                 </div>
                 <div class="kpi-val" th:text="${stats.totalTickets}">0</div>
-                <small class="text-muted">Lifetime requests</small>
+                <small class="text-muted-token">Lifetime requests</small>
             </div>
         </div>
 
         <div class="col-6 col-md-3">
-            <div class="card-kpi">
+            <div class="card-kpi h-100">
                 <div class="d-flex justify-content-between align-items-center mb-2">
-                    <span class="kpi-label">Active / In Progress</span>
-                    <div class="kpi-icon-box bg-info-subtle text-info"><i class="fa-solid fa-spinner"></i></div>
+                    <span class="kpi-label">Active</span>
+                    <div class="kpi-icon-box" style="color: var(--info); background-color: rgba(56, 189, 248, 0.14);">
+                        <i class="fa-solid fa-spinner" aria-hidden="true"></i>
+                    </div>
                 </div>
-                <div class="kpi-val text-info" th:text="${stats.activeTickets}">0</div>
-                <small class="text-muted">Currently being processed</small>
+                <div class="kpi-val" style="color: var(--info);" th:text="${stats.activeTickets}">0</div>
+                <small class="text-muted-token">Currently in progress</small>
             </div>
         </div>
 
         <div class="col-6 col-md-3">
-            <div class="card-kpi border-warning-subtle" th:classappend="${stats.waitingAction > 0} ? 'bg-warning-subtle bg-opacity-25' : ''">
+            <div class="card-kpi h-100">
                 <div class="d-flex justify-content-between align-items-center mb-2">
-                    <span class="kpi-label text-warning">Requires Your Reply</span>
-                    <div class="kpi-icon-box bg-warning-subtle text-warning"><i class="fa-solid fa-comment-dots"></i></div>
+                    <span class="kpi-label" style="color: var(--accent);">Requires reply</span>
+                    <div class="kpi-icon-box"><i class="fa-solid fa-comment-dots" aria-hidden="true"></i></div>
                 </div>
-                <div class="kpi-val text-warning" th:text="${stats.waitingAction}">0</div>
-                <small class="text-muted" th:if="${stats.waitingAction > 0}">Staff requested information</small>
-                <small class="text-muted" th:if="${stats.waitingAction == 0}">No pending actions</small>
+                <div class="kpi-val" style="color: var(--accent);" th:text="${stats.waitingAction}">0</div>
+                <small class="text-muted-token" th:if="${stats.waitingAction > 0}">Staff requested details</small>
+                <small class="text-muted-token" th:if="${stats.waitingAction == 0}">No pending actions</small>
             </div>
         </div>
 
         <div class="col-6 col-md-3">
-            <div class="card-kpi">
+            <div class="card-kpi h-100">
                 <div class="d-flex justify-content-between align-items-center mb-2">
                     <span class="kpi-label">Resolved</span>
-                    <div class="kpi-icon-box bg-success-subtle text-success"><i class="fa-regular fa-circle-check"></i></div>
+                    <div class="kpi-icon-box" style="color: var(--success); background-color: rgba(52, 211, 153, 0.14);">
+                        <i class="fa-regular fa-circle-check" aria-hidden="true"></i>
+                    </div>
                 </div>
-                <div class="kpi-val text-success" th:text="${stats.resolvedTickets}">0</div>
-                <small class="text-muted">Successfully completed</small>
+                <div class="kpi-val" style="color: var(--success);" th:text="${stats.resolvedTickets}">0</div>
+                <small class="text-muted-token">Completed &amp; closed</small>
             </div>
         </div>
     </div>
 
-    <!-- Student's Requests Table -->
+    <!-- Recent Requests Table -->
     <div class="card card-custom">
-        <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
-            <h6 class="fw-bold mb-0 text-dark">Your Recent Support Requests</h6>
-            <a th:href="@{/tickets}" class="btn btn-outline-primary btn-sm">All My Requests</a>
+        <div class="card-header py-3 d-flex justify-content-between align-items-center">
+            <h2 class="h6 fw-bold mb-0">Your recent requests</h2>
+            <a th:href="@{/tickets}" class="btn btn-outline-secondary btn-sm">All my requests</a>
         </div>
         <div class="table-responsive">
             <table class="table table-custom table-hover align-middle mb-0">
@@ -87,42 +90,40 @@
                         <th>Subject</th>
                         <th>Category</th>
                         <th>Status</th>
-                        <th>Created Date</th>
-                        <th>Action</th>
+                        <th>Created date</th>
+                        <th class="text-end">Action</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr th:if="${#lists.isEmpty(stats.recentTickets)}">
-                        <td colspan="6" class="text-center py-5 text-muted">
-                            <i class="fa-regular fa-folder-open fa-3x mb-2 text-secondary d-block"></i>
-                            You haven't submitted any support requests yet.
-                            <div class="mt-3">
-                                <a th:href="@{/tickets/create}" class="btn btn-primary-custom btn-sm">
-                                    <i class="fa-solid fa-plus me-1"></i> Submit First Ticket
-                                </a>
-                            </div>
+                        <td colspan="6" class="text-center py-5 text-muted-token">
+                            <i class="fa-regular fa-folder-open fa-3x mb-2 d-block" aria-hidden="true"></i>
+                            <div class="mb-3">You haven't submitted any support requests yet.</div>
+                            <a th:href="@{/tickets/create}" class="btn btn-primary-custom btn-sm">
+                                <i class="fa-solid fa-plus me-1" aria-hidden="true"></i> New request
+                            </a>
                         </td>
                     </tr>
                     <tr th:each="t : ${stats.recentTickets}">
                         <td>
-                            <a th:href="@{'/tickets/' + ${t.id}}" class="fw-bold text-primary text-decoration-none" th:text="${t.ticketNumber}">CC-2026-00001</a>
+                            <a th:href="@{'/tickets/' + ${t.id}}" class="fw-bold text-decoration-none font-monospace" th:text="${t.ticketNumber}">CC-2026-00001</a>
                         </td>
                         <td>
-                            <div class="fw-semibold text-dark text-truncate" style="max-width: 380px;" th:text="${t.subject}">Subject</div>
+                            <div class="fw-semibold text-truncate" style="max-width: 380px;" th:text="${t.subject}">Subject</div>
                         </td>
                         <td>
-                            <span class="badge bg-light text-secondary border" th:text="${t.category.name}">Category</span>
+                            <span class="badge-status badge-closed" th:text="${t.category.name}">Category</span>
                         </td>
                         <td>
                             <span th:class="'badge-status ' + ${t.status.cssClass}">
-                                <i class="fa-solid fa-circle" style="font-size: 0.4rem;"></i>
+                                <i class="fa-solid fa-circle" style="font-size: 0.4rem;" aria-hidden="true"></i>
                                 <span th:text="${t.status.displayName}">Status</span>
                             </span>
                         </td>
-                        <td class="text-muted small" th:text="${#temporals.format(t.createdAt, 'MMM dd, yyyy HH:mm')}">Date</td>
-                        <td>
+                        <td class="text-muted-token small" th:text="${#temporals.format(t.createdAt, 'MMM dd, yyyy HH:mm')}">Date</td>
+                        <td class="text-end">
                             <a th:href="@{'/tickets/' + ${t.id}}" class="btn btn-outline-secondary btn-sm">
-                                View Details <i class="fa-solid fa-angle-right ms-1"></i>
+                                View details <i class="fa-solid fa-angle-right ms-1" aria-hidden="true"></i>
                             </a>
                         </td>
                     </tr>
@@ -130,7 +131,7 @@
             </table>
         </div>
     </div>
-</div>
+</main>
 
 <footer th:replace="~{fragments/layout :: footer}"></footer>
 </body>

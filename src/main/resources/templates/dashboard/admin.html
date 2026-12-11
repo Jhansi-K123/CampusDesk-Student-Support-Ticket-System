@@ -1,168 +1,168 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments/layout :: html_head('Admin Dashboard')}"></head>
+<html lang="en" data-bs-theme="dark" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: html_head('Admin dashboard')}"></head>
 <body>
 <nav th:replace="~{fragments/layout :: navbar}"></nav>
 <div th:replace="~{fragments/layout :: alerts}"></div>
 
-<div class="container-fluid px-4 py-4">
+<main class="container-fluid px-3 px-md-4 py-4">
     <!-- Header -->
     <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-4 gap-2">
         <div>
-            <h2 class="fw-bold mb-1 text-dark">Executive Operations Dashboard</h2>
-            <p class="text-muted mb-0 small">Real-time institutional ticket health, staff workloads, SLA compliance, and ageing analysis.</p>
+            <h1 class="h2 fw-bold mb-1">Operations dashboard</h1>
+            <p class="text-muted-token mb-0 small">Real-time ticket health, staff workloads, SLA compliance, and ageing analysis.</p>
         </div>
-        <div class="d-flex gap-2">
-            <a th:href="@{/reports/export/csv}" class="btn btn-outline-secondary btn-sm fw-semibold">
-                <i class="fa-solid fa-file-csv me-1 text-success"></i> Export CSV
+        <div class="d-flex flex-wrap gap-2">
+            <a th:href="@{/reports/export/csv}" class="btn btn-outline-secondary btn-sm">
+                <i class="fa-solid fa-file-csv me-1" style="color: var(--success);" aria-hidden="true"></i> Export CSV
             </a>
             <a th:href="@{/tickets}" class="btn btn-primary-custom btn-sm">
-                <i class="fa-solid fa-list-check me-1"></i> Manage All Tickets
+                <i class="fa-solid fa-list-check me-1" aria-hidden="true"></i> Manage all tickets
             </a>
         </div>
     </div>
 
     <!-- 6 KPI Metric Cards -->
     <div class="row g-3 mb-4">
-        <!-- Total Tickets -->
         <div class="col-6 col-md-4 col-xl-2">
-            <div class="card-kpi">
+            <div class="card-kpi h-100">
                 <div class="d-flex justify-content-between align-items-center mb-2">
-                    <span class="kpi-label">Total Tickets</span>
-                    <div class="kpi-icon-box bg-light text-primary"><i class="fa-solid fa-ticket"></i></div>
+                    <span class="kpi-label">Total tickets</span>
+                    <div class="kpi-icon-box"><i class="fa-solid fa-ticket" aria-hidden="true"></i></div>
                 </div>
                 <div class="kpi-val" th:text="${stats.totalTickets}">0</div>
-                <small class="text-muted">All-time institutional requests</small>
+                <small class="text-muted-token">All-time requests</small>
             </div>
         </div>
 
-        <!-- Open Tickets -->
         <div class="col-6 col-md-4 col-xl-2">
-            <div class="card-kpi">
+            <div class="card-kpi h-100">
                 <div class="d-flex justify-content-between align-items-center mb-2">
                     <span class="kpi-label">Open</span>
-                    <div class="kpi-icon-box bg-primary-subtle text-primary"><i class="fa-regular fa-folder-open"></i></div>
+                    <div class="kpi-icon-box" style="color: var(--info); background-color: rgba(56, 189, 248, 0.14);">
+                        <i class="fa-regular fa-folder-open" aria-hidden="true"></i>
+                    </div>
                 </div>
-                <div class="kpi-val text-primary" th:text="${stats.openTickets}">0</div>
-                <small class="text-muted">Awaiting triage/processing</small>
+                <div class="kpi-val" style="color: var(--info);" th:text="${stats.openTickets}">0</div>
+                <small class="text-muted-token">Awaiting triage</small>
             </div>
         </div>
 
-        <!-- In Progress -->
         <div class="col-6 col-md-4 col-xl-2">
-            <div class="card-kpi">
+            <div class="card-kpi h-100">
                 <div class="d-flex justify-content-between align-items-center mb-2">
-                    <span class="kpi-label">In Progress</span>
-                    <div class="kpi-icon-box bg-info-subtle text-info"><i class="fa-solid fa-spinner"></i></div>
+                    <span class="kpi-label">In progress</span>
+                    <div class="kpi-icon-box" style="color: var(--violet); background-color: rgba(167, 139, 250, 0.14);">
+                        <i class="fa-solid fa-spinner" aria-hidden="true"></i>
+                    </div>
                 </div>
-                <div class="kpi-val text-info" th:text="${stats.inProgressTickets}">0</div>
-                <small class="text-muted">Staff actively resolving</small>
+                <div class="kpi-val" style="color: var(--violet);" th:text="${stats.inProgressTickets}">0</div>
+                <small class="text-muted-token">Actively resolving</small>
             </div>
         </div>
 
-        <!-- Waiting for Student -->
         <div class="col-6 col-md-4 col-xl-2">
-            <div class="card-kpi">
+            <div class="card-kpi h-100">
                 <div class="d-flex justify-content-between align-items-center mb-2">
-                    <span class="kpi-label">Waiting Info</span>
-                    <div class="kpi-icon-box bg-warning-subtle text-warning"><i class="fa-regular fa-clock"></i></div>
+                    <span class="kpi-label">Waiting info</span>
+                    <div class="kpi-icon-box"><i class="fa-regular fa-clock" aria-hidden="true"></i></div>
                 </div>
-                <div class="kpi-val text-warning" th:text="${stats.waitingTickets}">0</div>
-                <small class="text-muted">Pending student reply</small>
+                <div class="kpi-val" style="color: var(--accent);" th:text="${stats.waitingTickets}">0</div>
+                <small class="text-muted-token">Pending student reply</small>
             </div>
         </div>
 
-        <!-- Resolved -->
         <div class="col-6 col-md-4 col-xl-2">
-            <div class="card-kpi">
+            <div class="card-kpi h-100">
                 <div class="d-flex justify-content-between align-items-center mb-2">
                     <span class="kpi-label">Resolved</span>
-                    <div class="kpi-icon-box bg-success-subtle text-success"><i class="fa-regular fa-circle-check"></i></div>
+                    <div class="kpi-icon-box" style="color: var(--success); background-color: rgba(52, 211, 153, 0.14);">
+                        <i class="fa-regular fa-circle-check" aria-hidden="true"></i>
+                    </div>
                 </div>
-                <div class="kpi-val text-success" th:text="${stats.resolvedTickets + stats.closedTickets}">0</div>
-                <small class="text-muted">Completed &amp; closed</small>
+                <div class="kpi-val" style="color: var(--success);" th:text="${stats.resolvedTickets + stats.closedTickets}">0</div>
+                <small class="text-muted-token">Completed &amp; closed</small>
             </div>
         </div>
 
-        <!-- Overdue -->
         <div class="col-6 col-md-4 col-xl-2">
-            <div class="card-kpi border-danger-subtle bg-danger-subtle bg-opacity-10">
+            <div class="card-kpi h-100" style="border-color: rgba(248, 113, 113, 0.45);">
                 <div class="d-flex justify-content-between align-items-center mb-2">
-                    <span class="kpi-label text-danger">Overdue</span>
-                    <div class="kpi-icon-box bg-danger-subtle text-danger"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                    <span class="kpi-label" style="color: var(--danger);">Overdue</span>
+                    <div class="kpi-icon-box" style="color: var(--danger); background-color: rgba(248, 113, 113, 0.16);">
+                        <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+                    </div>
                 </div>
-                <div class="kpi-val text-danger" th:text="${stats.overdueTickets}">0</div>
-                <small class="text-danger fw-semibold">SLA breached tickets</small>
+                <div class="kpi-val" style="color: var(--danger);" th:text="${stats.overdueTickets}">0</div>
+                <small style="color: var(--danger);" class="fw-semibold">SLA breached</small>
             </div>
         </div>
     </div>
 
-    <!-- Efficiency & Compliance Bar -->
+    <!-- Efficiency & Ageing Row -->
     <div class="row g-3 mb-4">
         <div class="col-md-6 col-lg-4">
             <div class="card card-custom p-4 h-100">
                 <div class="d-flex justify-content-between align-items-center mb-3">
-                    <h6 class="fw-bold mb-0 text-dark">SLA Compliance Rate</h6>
-                    <span class="badge bg-success-subtle text-success fs-6 fw-bold" th:text="${stats.slaComplianceRate} + '%'">0%</span>
+                    <h2 class="h6 fw-bold mb-0">SLA compliance rate</h2>
+                    <span class="badge-sla badge-sla-ontrack fs-6" th:text="${stats.slaComplianceRate} + '%'">0%</span>
                 </div>
-                <div class="progress mb-2" style="height: 10px;">
-                    <div class="progress-bar bg-success" role="progressbar" th:style="'width: ' + ${stats.slaComplianceRate} + '%;'"></div>
+                <div class="progress mb-2" style="height: 10px; background-color: var(--field);">
+                    <div class="progress-bar" role="progressbar"
+                         th:style="'width: ' + ${stats.slaComplianceRate} + '%; background-color: var(--success);'"
+                         th:aria-valuenow="${stats.slaComplianceRate}" aria-valuemin="0" aria-valuemax="100"></div>
                 </div>
-                <small class="text-muted">Percentage of tickets resolved within strict institutional SLA deadlines.</small>
+                <small class="text-muted-token">Percentage of tickets resolved within SLA targets.</small>
             </div>
         </div>
 
         <div class="col-md-6 col-lg-4">
             <div class="card card-custom p-4 h-100">
                 <div class="d-flex justify-content-between align-items-center mb-3">
-                    <h6 class="fw-bold mb-0 text-dark">Avg Resolution Time</h6>
-                    <span class="badge bg-primary-subtle text-primary fs-6 fw-bold" th:text="${stats.averageResolutionHours} + ' hrs'">0 hrs</span>
+                    <h2 class="h6 fw-bold mb-0">Average resolution time</h2>
+                    <span class="badge-sla badge-sla-warning fs-6" th:text="${stats.averageResolutionHours} + ' hrs'">0 hrs</span>
                 </div>
                 <div class="d-flex align-items-center gap-2 mt-2">
-                    <i class="fa-solid fa-bolt text-warning fa-lg"></i>
-                    <small class="text-muted">Calculated across all completed tickets from submission to resolution.</small>
+                    <i class="fa-solid fa-bolt fa-lg" style="color: var(--accent);" aria-hidden="true"></i>
+                    <small class="text-muted-token">Calculated across completed tickets from creation to resolution.</small>
                 </div>
             </div>
         </div>
 
-        <!-- Ticket Ageing Breakdown (FR-044) -->
         <div class="col-md-12 col-lg-4">
             <div class="card card-custom p-4 h-100">
-                <h6 class="fw-bold mb-3 text-dark">Pending Ticket Ageing</h6>
-                <div class="d-flex justify-content-between align-items-center py-1 border-bottom" th:each="entry : ${stats.ageingBuckets}">
-                    <span class="small fw-semibold text-secondary" th:text="${entry.key}">Age</span>
-                    <span class="badge bg-light text-dark border px-2 py-1" th:text="${entry.value} + ' tickets'">0</span>
+                <h2 class="h6 fw-bold mb-3">Pending ticket ageing</h2>
+                <div class="d-flex justify-content-between align-items-center py-2 border-bottom" th:each="entry : ${stats.ageingBuckets}">
+                    <span class="small fw-semibold text-muted-token" th:text="${entry.key}">Age</span>
+                    <span class="badge-status badge-closed" th:text="${entry.value} + ' tickets'">0</span>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Charts Row (Chart.js) -->
+    <!-- Charts Row -->
     <div class="row g-4 mb-4">
-        <!-- Status Doughnut Chart -->
         <div class="col-lg-4">
             <div class="card card-custom p-4 h-100">
-                <h6 class="fw-bold mb-3 text-dark">Tickets by Status</h6>
+                <h2 class="h6 fw-bold mb-3">Tickets by status</h2>
                 <div style="height: 250px;">
                     <canvas id="statusChart"></canvas>
                 </div>
             </div>
         </div>
 
-        <!-- Category Bar Chart -->
         <div class="col-lg-5">
             <div class="card card-custom p-4 h-100">
-                <h6 class="fw-bold mb-3 text-dark">Volume by Category</h6>
+                <h2 class="h6 fw-bold mb-3">Volume by category</h2>
                 <div style="height: 250px;">
                     <canvas id="categoryChart"></canvas>
                 </div>
             </div>
         </div>
 
-        <!-- Priority Breakdown -->
         <div class="col-lg-3">
             <div class="card card-custom p-4 h-100">
-                <h6 class="fw-bold mb-3 text-dark">Priority Distribution</h6>
+                <h2 class="h6 fw-bold mb-3">Priority distribution</h2>
                 <div style="height: 250px;">
                     <canvas id="priorityChart"></canvas>
                 </div>
@@ -170,91 +170,101 @@
         </div>
     </div>
 
-    <!-- Staff Workload Overview (FR-043) -->
+    <!-- Staff Workload Overview -->
     <div class="card card-custom mb-4">
-        <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
-            <h6 class="fw-bold mb-0 text-dark">Support Staff Workload Overview</h6>
-            <a th:href="@{/admin/staff}" class="btn btn-outline-primary btn-sm">Manage Staff</a>
+        <div class="card-header py-3 d-flex justify-content-between align-items-center">
+            <h2 class="h6 fw-bold mb-0">Support staff workload overview</h2>
+            <a th:href="@{/admin/staff}" class="btn btn-outline-secondary btn-sm">Manage staff</a>
         </div>
         <div class="table-responsive">
             <table class="table table-custom table-hover align-middle mb-0">
                 <thead>
                     <tr>
-                        <th>Staff Member</th>
+                        <th>Staff member</th>
                         <th>Department</th>
-                        <th>Active Open Tickets</th>
-                        <th>Total Assigned</th>
-                        <th>Overdue Breaches</th>
-                        <th>Workload Status</th>
+                        <th>Active open</th>
+                        <th>Total assigned</th>
+                        <th>Overdue breaches</th>
+                        <th>Workload status</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr th:each="w : ${stats.staffWorkloads}">
                         <td>
                             <div class="d-flex align-items-center gap-2">
-                                <div class="rounded-circle bg-primary-subtle text-primary d-flex align-items-center justify-content-center fw-bold" style="width: 32px; height: 32px;">
+                                <div class="rounded-circle d-flex align-items-center justify-content-center fw-bold"
+                                     style="width: 32px; height: 32px; background-color: rgba(242, 173, 39, 0.18); color: var(--accent);">
                                     <span th:text="${#strings.substring(w.staffName, 0, 1)}">S</span>
                                 </div>
                                 <div>
                                     <div class="fw-bold" th:text="${w.staffName}">Staff Name</div>
-                                    <div class="text-muted small" th:text="${w.email}">email</div>
+                                    <div class="text-muted-token small" th:text="${w.email}">email</div>
                                 </div>
                             </div>
                         </td>
                         <td>
-                            <span class="badge bg-light text-secondary border" th:text="${w.departmentName}">Dept</span>
+                            <span class="badge-status badge-closed" th:text="${w.departmentName}">Dept</span>
                         </td>
                         <td>
-                            <span class="fw-bold text-dark fs-6" th:text="${w.openTicketsCount}">0</span>
+                            <span class="fw-bold fs-6" th:text="${w.openTicketsCount}">0</span>
                         </td>
                         <td>
-                            <span class="text-muted" th:text="${w.totalAssignedCount}">0</span>
+                            <span class="text-muted-token" th:text="${w.totalAssignedCount}">0</span>
                         </td>
                         <td>
-                            <span th:if="${w.overdueCount > 0}" class="badge bg-danger-subtle text-danger fw-bold" th:text="${w.overdueCount} + ' Overdue'">0</span>
-                            <span th:if="${w.overdueCount == 0}" class="text-success small fw-semibold"><i class="fa-solid fa-check me-1"></i> None</span>
+                            <span th:if="${w.overdueCount > 0}" class="badge-sla badge-sla-breached" th:text="${w.overdueCount} + ' Overdue'">0</span>
+                            <span th:if="${w.overdueCount == 0}" class="small fw-semibold" style="color: var(--success);">
+                                <i class="fa-solid fa-check me-1" aria-hidden="true"></i> None
+                            </span>
                         </td>
                         <td>
-                            <span th:if="${w.openTicketsCount >= 5}" class="badge bg-warning text-dark">High Load</span>
-                            <span th:if="${w.openTicketsCount > 0 && w.openTicketsCount < 5}" class="badge bg-info text-white">Moderate</span>
-                            <span th:if="${w.openTicketsCount == 0}" class="badge bg-success">Available</span>
+                            <span th:if="${w.openTicketsCount >= 5}" class="badge-status badge-waiting">High load</span>
+                            <span th:if="${w.openTicketsCount > 0 && w.openTicketsCount < 5}" class="badge-status badge-open">Moderate</span>
+                            <span th:if="${w.openTicketsCount == 0}" class="badge-status badge-resolved">Available</span>
                         </td>
                     </tr>
                 </tbody>
             </table>
         </div>
     </div>
-</div>
+</main>
 
 <footer th:replace="~{fragments/layout :: footer}"></footer>
 
-<!-- Chart.js Scripts with real persisted data -->
 <script th:inline="javascript">
 /*<![CDATA[*/
     const statusData = /*[[${stats.statusDistribution}]]*/ {};
     const categoryData = /*[[${stats.categoryDistribution}]]*/ {};
     const priorityData = /*[[${stats.priorityDistribution}]]*/ {};
 
-    // 1. Status Doughnut
+    const palette = ['#F2AD27', '#38BDF8', '#34D399', '#A78BFA', '#F87171'];
+    const textColor = '#FFFFFF';
+    const mutedColor = '#A9B6D0';
+    const gridColor = 'rgba(44, 62, 102, 0.55)';
+
+    Chart.defaults.color = mutedColor;
+    Chart.defaults.borderColor = gridColor;
+
     new Chart(document.getElementById('statusChart'), {
         type: 'doughnut',
         data: {
             labels: Object.keys(statusData),
             datasets: [{
                 data: Object.values(statusData),
-                backgroundColor: ['#3b82f6', '#8b5cf6', '#f59e0b', '#10b981', '#94a3b8']
+                backgroundColor: palette,
+                borderColor: '#0F1F40',
+                borderWidth: 2
             }]
         },
         options: {
             responsive: true,
             maintainAspectRatio: false,
             plugins: {
-                legend: { position: 'bottom' }
+                legend: { position: 'bottom', labels: { color: textColor, padding: 12 } }
             }
         }
     });
 
-    // 2. Category Bar
     new Chart(document.getElementById('categoryChart'), {
         type: 'bar',
         data: {
@@ -262,7 +272,7 @@
             datasets: [{
                 label: 'Tickets',
                 data: Object.values(categoryData),
-                backgroundColor: '#4f46e5',
+                backgroundColor: '#F2AD27',
                 borderRadius: 6
             }]
         },
@@ -271,26 +281,36 @@
             maintainAspectRatio: false,
             plugins: { legend: { display: false } },
             scales: {
-                y: { beginAtZero: true, ticks: { precision: 0 } },
-                x: { ticks: { maxRotation: 25, minRotation: 25, font: { size: 10 } } }
+                y: {
+                    beginAtZero: true,
+                    ticks: { precision: 0, color: mutedColor },
+                    grid: { color: gridColor }
+                },
+                x: {
+                    ticks: { maxRotation: 25, minRotation: 25, font: { size: 10 }, color: mutedColor },
+                    grid: { display: false }
+                }
             }
         }
     });
 
-    // 3. Priority Pie
     new Chart(document.getElementById('priorityChart'), {
         type: 'pie',
         data: {
             labels: Object.keys(priorityData),
             datasets: [{
                 data: Object.values(priorityData),
-                backgroundColor: ['#94a3b8', '#0284c7', '#ea580c', '#dc2626']
+                backgroundColor: ['#38BDF8', '#A78BFA', '#F2AD27', '#F87171'],
+                borderColor: '#0F1F40',
+                borderWidth: 2
             }]
         },
         options: {
             responsive: true,
             maintainAspectRatio: false,
-            plugins: { legend: { position: 'bottom' } }
+            plugins: {
+                legend: { position: 'bottom', labels: { color: textColor, padding: 12 } }
+            }
         }
     });
 /*]]>*/

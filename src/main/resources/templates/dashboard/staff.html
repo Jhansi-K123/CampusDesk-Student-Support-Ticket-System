@@ -1,129 +1,135 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments/layout :: html_head('Staff Dashboard')}"></head>
+<html lang="en" data-bs-theme="dark" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: html_head('Staff dashboard')}"></head>
 <body>
 <nav th:replace="~{fragments/layout :: navbar}"></nav>
 <div th:replace="~{fragments/layout :: alerts}"></div>
 
-<div class="container-fluid px-4 py-4">
+<main class="container-fluid px-3 px-md-4 py-4">
     <!-- Header -->
     <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-4 gap-2">
         <div>
-            <h2 class="fw-bold mb-1 text-dark">Staff Support Workspace</h2>
-            <p class="text-muted mb-0 small">
-                Welcome, <span th:text="${currentUser.fullName}" class="fw-bold text-dark">Staff</span> &middot; 
-                <span th:text="${currentUser.department != null ? currentUser.department.name : 'General Staff'}">Dept</span>
+            <h1 class="h2 fw-bold mb-1">Staff support workspace</h1>
+            <p class="text-muted-token mb-0 small">
+                Welcome, <span th:text="${currentUser.fullName}" class="fw-semibold" style="color: var(--text);">Staff</span> &middot;
+                <span th:text="${currentUser.department != null ? currentUser.department.name : 'General staff'}">Dept</span>
             </p>
         </div>
         <div>
             <a th:href="@{/tickets}" class="btn btn-primary-custom btn-sm">
-                <i class="fa-solid fa-list me-1"></i> View All Tickets
+                <i class="fa-solid fa-list me-1" aria-hidden="true"></i> View all tickets
             </a>
         </div>
     </div>
 
     <!-- Metric Cards -->
     <div class="row g-3 mb-4">
-        <div class="col-md-3">
-            <div class="card-kpi">
+        <div class="col-6 col-md-3">
+            <div class="card-kpi h-100">
                 <div class="d-flex justify-content-between align-items-center mb-2">
-                    <span class="kpi-label">Active Workload</span>
-                    <div class="kpi-icon-box bg-primary-subtle text-primary"><i class="fa-solid fa-briefcase"></i></div>
+                    <span class="kpi-label">Active workload</span>
+                    <div class="kpi-icon-box" style="color: var(--info); background-color: rgba(56, 189, 248, 0.14);">
+                        <i class="fa-solid fa-briefcase" aria-hidden="true"></i>
+                    </div>
                 </div>
-                <div class="kpi-val text-primary" th:text="${stats.activeTickets}">0</div>
-                <small class="text-muted">Tickets in your active queue</small>
+                <div class="kpi-val" style="color: var(--info);" th:text="${stats.activeTickets}">0</div>
+                <small class="text-muted-token">Tickets in your active queue</small>
             </div>
         </div>
 
-        <div class="col-md-3">
-            <div class="card-kpi">
+        <div class="col-6 col-md-3">
+            <div class="card-kpi h-100">
                 <div class="d-flex justify-content-between align-items-center mb-2">
-                    <span class="kpi-label">Total Assigned</span>
-                    <div class="kpi-icon-box bg-light text-secondary"><i class="fa-solid fa-user-check"></i></div>
+                    <span class="kpi-label">Total assigned</span>
+                    <div class="kpi-icon-box"><i class="fa-solid fa-user-check" aria-hidden="true"></i></div>
                 </div>
                 <div class="kpi-val" th:text="${stats.assignedTotal}">0</div>
-                <small class="text-muted">All-time assigned to you</small>
+                <small class="text-muted-token">All-time assigned to you</small>
             </div>
         </div>
 
-        <div class="col-md-3">
-            <div class="card-kpi border-warning-subtle">
+        <div class="col-6 col-md-3">
+            <div class="card-kpi h-100">
                 <div class="d-flex justify-content-between align-items-center mb-2">
-                    <span class="kpi-label text-warning">Approaching SLA</span>
-                    <div class="kpi-icon-box bg-warning-subtle text-warning"><i class="fa-regular fa-clock"></i></div>
+                    <span class="kpi-label" style="color: var(--accent);">Approaching SLA</span>
+                    <div class="kpi-icon-box"><i class="fa-regular fa-clock" aria-hidden="true"></i></div>
                 </div>
-                <div class="kpi-val text-warning" th:text="${stats.approachingCount}">0</div>
-                <small class="text-muted">Due within next 4 hours</small>
+                <div class="kpi-val" style="color: var(--accent);" th:text="${stats.approachingCount}">0</div>
+                <small class="text-muted-token">Due within next 4 hours</small>
             </div>
         </div>
 
-        <div class="col-md-3">
-            <div class="card-kpi border-danger-subtle bg-danger-subtle bg-opacity-10">
+        <div class="col-6 col-md-3">
+            <div class="card-kpi h-100" style="border-color: rgba(248, 113, 113, 0.45);">
                 <div class="d-flex justify-content-between align-items-center mb-2">
-                    <span class="kpi-label text-danger">Overdue Breaches</span>
-                    <div class="kpi-icon-box bg-danger-subtle text-danger"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                    <span class="kpi-label" style="color: var(--danger);">Overdue breaches</span>
+                    <div class="kpi-icon-box" style="color: var(--danger); background-color: rgba(248, 113, 113, 0.16);">
+                        <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+                    </div>
                 </div>
-                <div class="kpi-val text-danger" th:text="${stats.overdueCount}">0</div>
-                <small class="text-danger fw-semibold">Action required immediately</small>
+                <div class="kpi-val" style="color: var(--danger);" th:text="${stats.overdueCount}">0</div>
+                <small style="color: var(--danger);" class="fw-semibold">Immediate attention needed</small>
             </div>
         </div>
     </div>
 
     <!-- Assigned Tickets Table -->
     <div class="card card-custom">
-        <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
-            <h6 class="fw-bold mb-0 text-dark">Recently Assigned Tickets</h6>
-            <a th:href="@{/tickets}" class="btn btn-outline-secondary btn-sm">Full Ticket Queue</a>
+        <div class="card-header py-3 d-flex justify-content-between align-items-center">
+            <h2 class="h6 fw-bold mb-0">Recently assigned tickets</h2>
+            <a th:href="@{/tickets}" class="btn btn-outline-secondary btn-sm">Full ticket queue</a>
         </div>
         <div class="table-responsive">
             <table class="table table-custom table-hover align-middle mb-0">
                 <thead>
                     <tr>
                         <th>Ticket #</th>
-                        <th>Subject &amp; Requester</th>
+                        <th>Subject &amp; requester</th>
                         <th>Category</th>
                         <th>Priority</th>
                         <th>Status</th>
-                        <th>SLA Status</th>
-                        <th>Action</th>
+                        <th>SLA status</th>
+                        <th class="text-end">Action</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr th:if="${#lists.isEmpty(stats.recentTickets)}">
-                        <td colspan="7" class="text-center py-4 text-muted">
-                            <i class="fa-regular fa-circle-check fa-2x mb-2 text-success d-block"></i>
-                            Great job! No pending tickets in your queue.
+                        <td colspan="7" class="text-center py-5 text-muted-token">
+                            <i class="fa-regular fa-circle-check fa-3x mb-2 d-block" style="color: var(--success);" aria-hidden="true"></i>
+                            <div class="mb-3">No pending tickets in your queue.</div>
+                            <a th:href="@{/tickets}" class="btn btn-outline-secondary btn-sm">Browse all tickets</a>
                         </td>
                     </tr>
                     <tr th:each="t : ${stats.recentTickets}">
                         <td>
-                            <a th:href="@{'/tickets/' + ${t.id}}" class="fw-bold text-primary text-decoration-none" th:text="${t.ticketNumber}">CC-2026-00001</a>
+                            <a th:href="@{'/tickets/' + ${t.id}}" class="fw-bold text-decoration-none font-monospace" th:text="${t.ticketNumber}">CC-2026-00001</a>
                         </td>
                         <td>
-                            <div class="fw-semibold text-dark text-truncate" style="max-width: 320px;" th:text="${t.subject}">Subject</div>
-                            <small class="text-muted">by <span th:text="${t.requester.fullName}">Student</span> &middot; <span th:text="${t.requester.studentOrEmployeeId}">ID</span></small>
+                            <div class="fw-semibold text-truncate" style="max-width: 320px;" th:text="${t.subject}">Subject</div>
+                            <small class="text-muted-token">by <span th:text="${t.requester.fullName}">Student</span> &middot; <span th:text="${t.requester.studentOrEmployeeId}">ID</span></small>
                         </td>
                         <td>
-                            <span class="badge bg-light text-secondary border" th:text="${t.category.name}">Category</span>
+                            <span class="badge-status badge-closed" th:text="${t.category.name}">Category</span>
                         </td>
                         <td>
                             <span th:class="'badge-prio ' + ${t.priority.cssClass}" th:text="${t.priority.displayName}">Priority</span>
                         </td>
                         <td>
                             <span th:class="'badge-status ' + ${t.status.cssClass}">
-                                <i class="fa-solid fa-circle" style="font-size: 0.4rem;"></i>
+                                <i class="fa-solid fa-circle" style="font-size: 0.4rem;" aria-hidden="true"></i>
                                 <span th:text="${t.status.displayName}">Status</span>
                             </span>
                         </td>
                         <td>
                             <span th:class="'badge-sla ' + ${t.getSlaStatus().cssClass}">
-                                <i class="fa-regular fa-clock"></i>
+                                <i class="fa-regular fa-clock" th:if="${t.getSlaStatus().name() != 'OVERDUE'}" aria-hidden="true"></i>
+                                <i class="fa-solid fa-triangle-exclamation" th:if="${t.getSlaStatus().name() == 'OVERDUE'}" aria-hidden="true"></i>
                                 <span th:text="${t.getSlaStatus().displayName}">SLA</span>
                             </span>
                         </td>
-                        <td>
-                            <a th:href="@{'/tickets/' + ${t.id}}" class="btn btn-outline-primary btn-sm">
-                                View / Process <i class="fa-solid fa-arrow-right ms-1"></i>
+                        <td class="text-end">
+                            <a th:href="@{'/tickets/' + ${t.id}}" class="btn btn-outline-secondary btn-sm">
+                                View / process <i class="fa-solid fa-arrow-right ms-1" aria-hidden="true"></i>
                             </a>
                         </td>
                     </tr>
@@ -131,7 +137,7 @@
             </table>
         </div>
     </div>
-</div>
+</main>
 
 <footer th:replace="~{fragments/layout :: footer}"></footer>
 </body>

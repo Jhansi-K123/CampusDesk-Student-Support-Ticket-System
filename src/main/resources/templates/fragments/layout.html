@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<html lang="en" data-bs-theme="dark" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head th:fragment="html_head(title)">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title th:text="${title} + ' · CampusCare'"></title>
+    <title th:text="${title} + ' · CampusDesk'"></title>
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <!-- Bootstrap 5 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- Font Awesome Icons -->
@@ -21,48 +21,51 @@
 <body>
     <!-- Top Navigation Bar -->
     <nav class="navbar navbar-expand-lg navbar-custom sticky-top py-2" th:fragment="navbar">
-        <div class="container-fluid px-4">
+        <div class="container-fluid px-3 px-md-4">
             <!-- Brand -->
-            <a class="navbar-brand d-flex align-items-center gap-2" th:href="@{/dashboard}">
-                <span class="brand-badge"><i class="fa-solid fa-graduation-cap"></i></span>
-                <span class="brand-title">CampusCare</span>
+            <a class="navbar-brand d-flex align-items-center gap-2 text-decoration-none" th:href="@{/dashboard}">
+                <span class="brand-cap"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></span>
+                <span class="brand-wordmark">
+                    <span class="brand-wordmark-campus">Campus</span><span class="brand-wordmark-desk">Desk</span>
+                </span>
             </a>
 
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent"
+                    aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
 
             <div class="collapse navbar-collapse" id="navbarContent">
-                <!-- Search & Quick Navigation -->
-                <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-4">
+                <!-- Role-based Navigation -->
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-4 gap-lg-1">
                     <li class="nav-item">
-                        <a class="nav-link fw-semibold" th:href="@{/dashboard}">
-                            <i class="fa-solid fa-chart-pie me-1 text-primary"></i> Dashboard
+                        <a class="nav-link" th:href="@{/dashboard}" data-nav-match="/dashboard">
+                            <i class="fa-solid fa-chart-pie me-1" aria-hidden="true"></i> Dashboard
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link fw-semibold" th:href="@{/tickets}">
-                            <i class="fa-solid fa-ticket me-1 text-primary"></i> Tickets
+                        <a class="nav-link" th:href="@{/tickets}" data-nav-match="/tickets" data-nav-exact="false">
+                            <i class="fa-solid fa-ticket me-1" aria-hidden="true"></i> Tickets
                         </a>
                     </li>
                     <li class="nav-item" sec:authorize="hasAuthority('ROLE_STUDENT')">
-                        <a class="nav-link fw-semibold text-primary" th:href="@{/tickets/create}">
-                            <i class="fa-solid fa-plus-circle me-1"></i> New Request
+                        <a class="nav-link" th:href="@{/tickets/create}" data-nav-match="/tickets/create">
+                            <i class="fa-solid fa-plus-circle me-1" aria-hidden="true"></i> New request
                         </a>
                     </li>
                     <li class="nav-item" sec:authorize="hasAuthority('ROLE_ADMIN')">
-                        <a class="nav-link fw-semibold" th:href="@{/admin/staff}">
-                            <i class="fa-solid fa-users-gear me-1 text-primary"></i> Staff
+                        <a class="nav-link" th:href="@{/admin/staff}" data-nav-match="/admin/staff">
+                            <i class="fa-solid fa-users-gear me-1" aria-hidden="true"></i> Staff
                         </a>
                     </li>
                     <li class="nav-item" sec:authorize="hasAnyAuthority('ROLE_ADMIN', 'ROLE_STAFF')">
-                        <a class="nav-link fw-semibold" th:href="@{/reports}">
-                            <i class="fa-solid fa-file-waveform me-1 text-primary"></i> Reports
+                        <a class="nav-link" th:href="@{/reports}" data-nav-match="/reports">
+                            <i class="fa-solid fa-file-waveform me-1" aria-hidden="true"></i> Reports
                         </a>
                     </li>
                     <li class="nav-item" sec:authorize="hasAuthority('ROLE_ADMIN')">
-                        <a class="nav-link fw-semibold" th:href="@{/settings}">
-                            <i class="fa-solid fa-sliders me-1 text-primary"></i> Settings
+                        <a class="nav-link" th:href="@{/settings}" data-nav-match="/settings">
+                            <i class="fa-solid fa-sliders me-1" aria-hidden="true"></i> Settings
                         </a>
                     </li>
                 </ul>
@@ -71,30 +74,32 @@
                 <div class="d-flex align-items-center gap-3">
                     <!-- Notification Bell Dropdown -->
                     <div class="dropdown" th:if="${currentUser != null}">
-                        <button class="btn btn-light position-relative rounded-circle p-2" type="button" data-bs-toggle="dropdown" aria-expanded="false" style="width: 40px; height: 40px;">
-                            <i class="fa-regular fa-bell text-secondary"></i>
-                            <span th:if="${unreadNotificationCount > 0}" 
-                                  class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" 
+                        <button class="btn btn-outline-secondary position-relative rounded-circle p-2" type="button"
+                                data-bs-toggle="dropdown" aria-expanded="false" aria-label="Notifications"
+                                style="width: 40px; height: 40px;">
+                            <i class="fa-regular fa-bell" aria-hidden="true"></i>
+                            <span th:if="${unreadNotificationCount > 0}"
+                                  class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
                                   style="font-size: 0.65rem;"
                                   th:text="${unreadNotificationCount}">
                             </span>
                         </button>
-                        <div class="dropdown-menu dropdown-menu-end shadow border-0 p-2" style="width: 320px; max-height: 400px; overflow-y: auto;">
-                            <div class="d-flex justify-content-between align-items-center px-2 py-1 border-bottom">
+                        <div class="dropdown-menu dropdown-menu-end shadow p-2" style="width: 320px; max-width: 90vw; max-height: 400px; overflow-y: auto;">
+                            <div class="d-flex justify-content-between align-items-center px-2 py-2 border-bottom">
                                 <h6 class="mb-0 fw-bold">Notifications</h6>
-                                <a th:href="@{/notifications}" class="text-decoration-none small text-primary">View all</a>
+                                <a th:href="@{/notifications}" class="text-decoration-none small">View all</a>
                             </div>
-                            <div th:if="${#lists.isEmpty(navbarNotifications)}" class="text-center py-3 text-muted small">
-                                <i class="fa-regular fa-bell-slash mb-1 d-block fa-lg"></i>
+                            <div th:if="${#lists.isEmpty(navbarNotifications)}" class="text-center py-3 text-muted-token small">
+                                <i class="fa-regular fa-bell-slash mb-1 d-block fa-lg" aria-hidden="true"></i>
                                 No notifications yet
                             </div>
                             <div th:each="n : ${navbarNotifications}" class="p-2 border-bottom small">
-                                <a th:href="@{'/tickets/' + ${n.ticket != null ? n.ticket.id : ''}}" class="text-decoration-none text-dark d-block">
+                                <a th:href="@{'/tickets/' + ${n.ticket != null ? n.ticket.id : ''}}" class="text-decoration-none d-block" style="color: var(--text);">
                                     <div class="d-flex justify-content-between">
-                                        <span class="fw-semibold text-primary" th:text="${n.type}"></span>
-                                        <span class="text-muted" style="font-size: 0.7rem;" th:text="${#temporals.format(n.createdAt, 'HH:mm')}"></span>
+                                        <span class="fw-semibold" style="color: var(--accent);" th:text="${n.type}"></span>
+                                        <span class="text-muted-token" style="font-size: 0.7rem;" th:text="${#temporals.format(n.createdAt, 'HH:mm')}"></span>
                                     </div>
-                                    <div class="text-truncate text-secondary mt-1" th:text="${n.message}"></div>
+                                    <div class="text-truncate text-muted-token mt-1" th:text="${n.message}"></div>
                                 </a>
                             </div>
                         </div>
@@ -102,28 +107,29 @@
 
                     <!-- User Profile Dropdown -->
                     <div class="dropdown" th:if="${currentUser != null}">
-                        <button class="btn btn-outline-light text-dark border d-flex align-items-center gap-2 py-1 px-3 rounded-pill" type="button" data-bs-toggle="dropdown">
-                            <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center fw-bold" style="width: 28px; height: 28px; font-size: 0.8rem;">
+                        <button class="btn btn-outline-secondary d-flex align-items-center gap-2 py-1 px-3 rounded-pill" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <div class="rounded-circle d-flex align-items-center justify-content-center fw-bold"
+                                 style="width: 28px; height: 28px; font-size: 0.8rem; background-color: var(--accent); color: var(--accent-text);">
                                 <span th:text="${#strings.substring(currentUser.fullName, 0, 1)}">U</span>
                             </div>
                             <div class="text-start d-none d-md-block">
-                                <div class="fw-semibold small lh-1" th:text="${currentUser.fullName}">User</div>
-                                <span class="badge bg-light text-secondary border mt-1" style="font-size: 0.65rem;" th:text="${currentUser.role.displayName}"></span>
+                                <div class="fw-semibold small lh-1" style="color: var(--text);" th:text="${currentUser.fullName}">User</div>
+                                <span class="text-muted-token" style="font-size: 0.7rem;" th:text="${currentUser.role.displayName}"></span>
                             </div>
-                            <i class="fa-solid fa-chevron-down small text-muted ms-1"></i>
+                            <i class="fa-solid fa-chevron-down small text-muted-token ms-1" aria-hidden="true"></i>
                         </button>
-                        <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-2">
+                        <ul class="dropdown-menu dropdown-menu-end shadow mt-2">
                             <li class="px-3 py-2 border-bottom">
                                 <div class="fw-bold small" th:text="${currentUser.fullName}"></div>
-                                <div class="text-muted small text-truncate" th:text="${currentUser.email}"></div>
+                                <div class="text-muted-token small text-truncate" th:text="${currentUser.email}"></div>
                             </li>
-                            <li><a class="dropdown-item py-2" th:href="@{/profile}"><i class="fa-regular fa-user me-2 text-muted"></i> My Profile</a></li>
-                            <li><a class="dropdown-item py-2" th:href="@{/notifications}"><i class="fa-regular fa-bell me-2 text-muted"></i> Notifications</a></li>
+                            <li><a class="dropdown-item py-2" th:href="@{/profile}"><i class="fa-regular fa-user me-2 text-muted-token" aria-hidden="true"></i> My profile</a></li>
+                            <li><a class="dropdown-item py-2" th:href="@{/notifications}"><i class="fa-regular fa-bell me-2 text-muted-token" aria-hidden="true"></i> Notifications</a></li>
                             <li><hr class="dropdown-divider"></li>
                             <li>
                                 <form th:action="@{/logout}" method="post" class="m-0">
                                     <button type="submit" class="dropdown-item py-2 text-danger">
-                                        <i class="fa-solid fa-arrow-right-from-bracket me-2"></i> Log out
+                                        <i class="fa-solid fa-arrow-right-from-bracket me-2" aria-hidden="true"></i> Log out
                                     </button>
                                 </form>
                             </li>
@@ -132,7 +138,7 @@
 
                     <!-- Not Logged In -->
                     <div th:if="${currentUser == null}">
-                        <a th:href="@{/login}" class="btn btn-primary-custom btn-sm">Log in</a>
+                        <a th:href="@{/login}" class="btn btn-primary-custom btn-sm">Sign in</a>
                     </div>
                 </div>
             </div>
@@ -140,14 +146,14 @@
     </nav>
 
     <!-- Global Flash Messages -->
-    <div class="container-fluid px-4 mt-3" th:fragment="alerts">
-        <div th:if="${successMessage}" class="alert alert-success alert-dismissible fade show d-flex align-items-center gap-2 border-0 shadow-sm" role="alert">
-            <i class="fa-solid fa-circle-check text-success fa-lg"></i>
+    <div class="container-fluid px-3 px-md-4 mt-3" th:fragment="alerts">
+        <div th:if="${successMessage}" class="alert alert-success alert-dismissible fade show d-flex align-items-center gap-2" role="alert">
+            <i class="fa-solid fa-circle-check fa-lg" aria-hidden="true"></i>
             <span th:text="${successMessage}"></span>
             <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
         </div>
-        <div th:if="${errorMessage}" class="alert alert-danger alert-dismissible fade show d-flex align-items-center gap-2 border-0 shadow-sm" role="alert">
-            <i class="fa-solid fa-circle-exclamation text-danger fa-lg"></i>
+        <div th:if="${errorMessage}" class="alert alert-danger alert-dismissible fade show d-flex align-items-center gap-2" role="alert">
+            <i class="fa-solid fa-circle-exclamation fa-lg" aria-hidden="true"></i>
             <span th:text="${errorMessage}"></span>
             <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
         </div>
@@ -155,17 +161,34 @@
 
     <!-- Footer -->
     <footer th:fragment="footer">
-        <div class="container-fluid px-4 d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+        <div class="container-fluid px-3 px-md-4 d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
             <div>
-                <strong>CampusCare</strong> &copy; 2026. Centralized Student Support &amp; Ticket Management System.
+                <strong style="color: var(--text);">Campus<span style="color: var(--accent);">Desk</span></strong> &copy; 2026
             </div>
-            <div class="d-flex align-items-center gap-3">
-                <span class="badge bg-light text-secondary border">Assignment 4 · Product Prototype</span>
-                <span class="small text-muted"><i class="fa-solid fa-server me-1"></i> Spring Boot 3 &middot; MySQL 8</span>
+            <div class="text-center">
+                Track requests &bull; Meet deadlines &bull; Get support
             </div>
         </div>
         <!-- Bootstrap JS Bundle -->
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+        <script>
+            (function () {
+                var path = window.location.pathname;
+                var links = document.querySelectorAll('.navbar-custom .nav-link[data-nav-match]');
+                links.forEach(function (link) {
+                    var target = link.getAttribute('data-nav-match');
+                    if (target === '/dashboard' && path.endsWith('/dashboard')) {
+                        link.classList.add('active');
+                    } else if (target === '/tickets/create' && path === '/tickets/create') {
+                        link.classList.add('active');
+                    } else if (target === '/tickets' && path.startsWith('/tickets') && path !== '/tickets/create') {
+                        link.classList.add('active');
+                    } else if (target !== '/dashboard' && target !== '/tickets' && path.startsWith(target)) {
+                        link.classList.add('active');
+                    }
+                });
+            })();
+        </script>
     </footer>
 </body>
 </html>

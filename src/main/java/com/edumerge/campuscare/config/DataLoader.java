@@ -76,7 +76,7 @@ public class DataLoader implements CommandLineRunner {
 
         // 4. Users (Section 10 Seed Requirements)
         // 4.1 Admin (At least 1)
-        User admin = new User("Dean Robert Miller", "admin@campuscare.edu", passwordEncoder.encode("Admin@123"), Role.ROLE_ADMIN, deptAdmin, "EMP-ADM-001");
+        User admin = new User("Dr. Arvind Deshmukh", "admin@campuscare.edu", passwordEncoder.encode("Admin@123"), Role.ROLE_ADMIN, deptAdmin, "EMP-ADM-001");
         userRepository.save(admin);
 
         // 4.2 Support Staff (At least 4 across departments)
@@ -88,7 +88,7 @@ public class DataLoader implements CommandLineRunner {
         // 4.3 Students (At least 10)
         List<User> students = new ArrayList<>();
         String[] studentNames = {
-            "Alex Johnson", "Sneha Patel", "Rohan Mehta", "Pooja Rao", "Vikram Singh",
+            "Aarav Kulkarni", "Sneha Patel", "Rohan Mehta", "Pooja Rao", "Vikram Singh",
             "Neha Kapoor", "Arjun Reddy", "Divya Krishnan", "Manish Joshi", "Tanvi Shah"
         };
         String[] studentEmails = {
@@ -148,9 +148,9 @@ public class DataLoader implements CommandLineRunner {
                 null, false, true),
 
             new SeedTicketSpec(6, students.get(4), staffAcademic, deptAcademic, catDocuments, TicketPriority.HIGH, TicketStatus.RESOLVED, NextActionOwner.STUDENT,
-                "Urgent official transcript required for German visa application",
-                "I need a sealed transcript copy with Dean's signature by this Friday for my DAAD scholarship visa interview.",
-                "Official transcripts (3 sealed copies) verified by Academic Registrar and issued at counter window 4 on Sept 28.", false, true),
+                "Official consolidated transcript required for higher studies application",
+                "I need 3 sealed transcript copies with Registrar's signature by this Friday for my postgraduate admission verification.",
+                "Official transcripts (3 sealed copies) verified by Academic Registrar and issued at counter window 4.", false, true),
 
             new SeedTicketSpec(4, students.get(5), staffFinance, deptFinance, catFee, TicketPriority.MEDIUM, TicketStatus.WAITING_FOR_STUDENT, NextActionOwner.STUDENT,
                 "Merit scholarship fee waiver adjustment in 4th installment invoice",
@@ -236,8 +236,8 @@ public class DataLoader implements CommandLineRunner {
                 "Receipt duplicate generated and dispatched to registered email.", false, true),
 
             new SeedTicketSpec(11, students.get(1), staffAcademic, deptAcademic, catDocuments, TicketPriority.MEDIUM, TicketStatus.CLOSED, NextActionOwner.STAFF,
-                "Recommendation letter request for CERN summer internship program",
-                "Applying for CERN openlab summer student program. Need sealed institutional recommendation.",
+                "Recommendation letter request for IISc Bengaluru summer research fellowship",
+                "Applying for IISc Bengaluru summer internship program. Need sealed institutional recommendation from HoD.",
                 "Recommendation letter signed by Head of Department and issued to student.", false, true),
 
             new SeedTicketSpec(5, students.get(2), staffStudent, deptStudent, catGeneral, TicketPriority.LOW, TicketStatus.RESOLVED, NextActionOwner.STUDENT,
@@ -271,8 +271,8 @@ public class DataLoader implements CommandLineRunner {
                 "Client body size limit on Nginx reverse proxy increased to 200MB. Pushes now successful.", false, true),
 
             new SeedTicketSpec(0, students.get(8), staffAcademic, deptAcademic, catDocuments, TicketPriority.URGENT, TicketStatus.OPEN, NextActionOwner.STAFF,
-                "Medium of Instruction English certificate for Australian University application",
-                "Deadlines close in 48 hours for Monash University graduate program.",
+                "DigiLocker ABC ID and NPTEL credit transfer mismatch in 6th semester marksheet",
+                "Completed 2 NPTEL courses with Elite+Silver grade, but credits are not yet reflected in my DigiLocker Academic Bank of Credits.",
                 null, false, false),
 
             new SeedTicketSpec(1, students.get(9), staffStudent, deptStudent, catGeneral, TicketPriority.LOW, TicketStatus.IN_PROGRESS, NextActionOwner.STAFF,
