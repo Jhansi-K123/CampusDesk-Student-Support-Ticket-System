@@ -1,0 +1,6 @@
+target/
+.git/
+uploads/
+*.log
+.idea/
+.vscode/
